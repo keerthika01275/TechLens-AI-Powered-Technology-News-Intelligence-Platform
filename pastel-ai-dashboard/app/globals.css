@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FFF7FB;
+  --foreground: #1F2937;
+
+  --card: #FFFFFF;
+  --card-foreground: #1F2937;
+
+  --primary: #F472B6;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #F9A8D4;
+  --accent: #EC4899;
+
+  --muted: #FDF2F8;
+  --border: #FBCFE8;
+
+  --text-secondary: #6B7280;
+
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+
+  --radius: 1.25rem;
+}
+
+.dark {
+  --background: #111827;
+  --foreground: #F9FAFB;
+
+  --card: #1F2937;
+  --card-foreground: #F9FAFB;
+
+  --primary: #F472B6;
+  --secondary: #F9A8D4;
+  --accent: #EC4899;
+
+  --muted: #1E293B;
+  --border: rgba(244,114,182,0.15);
+
+  --text-secondary: #D1D5DB;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+
+  font-family: var(--font-inter);
+
+  min-height: 100vh;
+
+  background-image:
+    radial-gradient(
+      circle at top left,
+      rgba(244,114,182,0.12),
+      transparent 30%
+    );
+
+  overflow-x: hidden;
+}
+
+/* Typography */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins);
+}
+
+/* Glassmorphism */
+
+.glass {
+  background: rgba(255,255,255,0.72);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,0.3);
+
+  box-shadow:
+    0 10px 30px rgba(244,114,182,0.08),
+    0 4px 12px rgba(0,0,0,0.04);
+}
+
+.dark .glass {
+  background: rgba(31,41,55,0.72);
+
+  border: 1px solid rgba(244,114,182,0.12);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F9A8D4;
+  border-radius: 999px;
+}
+
+/* Reusable Gradients */
+
+.pink-gradient {
+  background: linear-gradient(
+    135deg,
+    #F472B6,
+    #EC4899
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(
+    135deg,
+    #F472B6,
+    #EC4899
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
