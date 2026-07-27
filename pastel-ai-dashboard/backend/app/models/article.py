@@ -1,4 +1,5 @@
 from sqlalchemy import Table, Column, Integer, String, Text, DateTime, ForeignKey
+from sqlalchemy.dialects.mysql import MEDIUMTEXT
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.db.database import Base
@@ -28,7 +29,7 @@ class Article(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String(255), nullable=False)
     description = Column(Text, nullable=True)
-    content = Column(Text, nullable=True)
+    content = Column(Text().with_variant(MEDIUMTEXT, "mysql"), nullable=True)
     url = Column(String(512), nullable=False, unique=True, index=True)
     source = Column(String(100), nullable=False)
     author = Column(String(100), nullable=True)

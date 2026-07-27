@@ -71,7 +71,7 @@ class NewsService:
 
         # --- B. Collect Blog RSS Feeds ---
         feeds = {
-            "Google AI Blog": "https://blog.google/technology/ai/rss/",
+            "Google Blog": "https://blog.google/rss/",
             "AWS Machine Learning Blog": "https://aws.amazon.com/blogs/machine-learning/feed/",
             "Cloudflare Blog": "https://blog.cloudflare.com/rss/",
             "Microsoft Research Blog": "https://www.microsoft.com/en-us/research/blog/feed/"

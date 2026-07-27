@@ -70,7 +70,7 @@ class NewsCollector:
             queries = [f'ti:"{name}" OR abs:"{name}"' for name in tech_names]
             search_query = " OR ".join(queries)
             
-            arxiv_url = f"http://export.arxiv.org/api/query?search_query={search_query}&sortBy=submittedDate&sortOrder=descending&max_results={limit}"
+            arxiv_url = f"https://export.arxiv.org/api/query?search_query={search_query}&sortBy=submittedDate&sortOrder=descending&max_results={limit}"
             
             response = httpx.get(arxiv_url, headers=self.headers, timeout=15.0)
             if response.status_code != 200:
