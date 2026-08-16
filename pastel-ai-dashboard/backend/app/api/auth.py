@@ -1,12 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from passlib.context import CryptContext
 import traceback
 
 from app.db.database import get_db
 from app.models.user import User
 from app.schemas.user import UserRegister, UserResponse, UserLogin
-from app.utils.security import create_access_token
+from app.utils.security import create_access_token, get_password_hash, verify_password
 from app.api.deps import get_current_user, get_current_admin
 
 router = APIRouter(
@@ -14,10 +13,6 @@ router = APIRouter(
     tags=["Authentication"]
 )
 
-pwd_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto"
-)
 
 @router.post("/register", response_model=UserResponse)
 def register(user: UserRegister, db: Session = Depends(get_db)):
@@ -32,7 +27,7 @@ def register(user: UserRegister, db: Session = Depends(get_db)):
                 detail="Email already registered"
             )
 
-        hashed_password = pwd_context.hash(user.password)
+        hashed_password = get_password_hash(user.password)
 
         new_user = User(
             full_name=user.full_name,
@@ -47,9 +42,15 @@ def register(user: UserRegister, db: Session = Depends(get_db)):
 
         return new_user
 
+    except HTTPException:
+        raise
     except Exception:
         traceback.print_exc()
-        raise
+        raise HTTPException(
+            status_code=500,
+            detail="Registration server error"
+        )
+
 
 @router.post("/login")
 def login(user: UserLogin, db: Session = Depends(get_db)):
@@ -64,10 +65,7 @@ def login(user: UserLogin, db: Session = Depends(get_db)):
             detail="Invalid email or password"
         )
 
-    if not pwd_context.verify(
-        user.password,
-        db_user.password
-    ):
+    if not verify_password(user.password, db_user.password):
         raise HTTPException(
             status_code=400,
             detail="Invalid email or password"

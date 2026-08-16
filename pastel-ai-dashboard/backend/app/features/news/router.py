@@ -4,7 +4,7 @@ from typing import List, Optional
 from app.db.database import get_db
 from app.features.news.service import NewsService
 from app.schemas.article import ArticleResponse
-from app.api.deps import get_current_user
+from app.api.deps import get_optional_user
 from app.models.user import User
 
 router = APIRouter(
@@ -18,7 +18,7 @@ news_service = NewsService()
 @router.post("/collect", status_code=status.HTTP_200_OK)
 def trigger_news_collection(
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: Optional[User] = Depends(get_optional_user)
 ):
     """
     Trigger the aggregation pipeline to collect news, research papers, and GitHub projects.

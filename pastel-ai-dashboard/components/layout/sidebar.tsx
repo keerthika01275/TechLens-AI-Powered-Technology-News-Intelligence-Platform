@@ -1,105 +1,136 @@
 "use client";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Home,
   Sparkles,
   BarChart3,
   BookOpen,
   GitBranch,
+  Bookmark,
   Settings,
+  Network,
+  GraduationCap,
+  Building2,
 } from "lucide-react";
 
 const menuItems = [
   {
     icon: Home,
     label: "Dashboard",
+    href: "/",
   },
   {
     icon: Sparkles,
     label: "AI Insights",
+    href: "/ai-insights",
+  },
+  {
+    icon: Network,
+    label: "Knowledge Graph",
+    href: "/graph",
+  },
+  {
+    icon: GraduationCap,
+    label: "Skill Roadmaps",
+    href: "/learning",
+  },
+  {
+    icon: Building2,
+    label: "Companies",
+    href: "/companies",
   },
   {
     icon: BarChart3,
     label: "Analytics",
+    href: "/analytics",
   },
   {
     icon: BookOpen,
     label: "Research",
+    href: "/research",
   },
   {
     icon: GitBranch,
     label: "Projects",
+    href: "/projects",
+  },
+  {
+    icon: Bookmark,
+    label: "Bookmarks",
+    href: "/bookmarks",
   },
   {
     icon: Settings,
     label: "Settings",
+    href: "/settings",
   },
 ];
 
 export function Sidebar() {
+  const pathname = usePathname();
+
   return (
     <motion.aside
-    initial={{ x: -40, opacity: 0 }}
-animate={{ x: 0, opacity: 1 }}
-transition={{ duration: 0.5 }}
+      initial={{ x: -40, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.5 }}
       className="
         glass
-        h-screen
+        min-h-screen
         w-[280px]
         p-6
         flex
         flex-col
+        sticky
+        top-0
         rounded-r-[32px]
+        z-20
+        shrink-0
       "
     >
       <div>
-        <h1
-          className="
-            text-3xl
-            font-bold
-            text-gradient
-          "
-        >
-          Pastel AI
-        </h1>
+        <Link href="/">
+          <h1 className="text-3xl font-bold text-gradient">
+            TechLens AI
+          </h1>
+        </Link>
 
-        <p
-          className="
-            mt-2
-            text-sm
-            text-[var(--text-secondary)]
-          "
-        >
-          Premium AI Dashboard
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+          Technology Intelligence
         </p>
       </div>
 
-      <nav className="mt-12 flex flex-col gap-3">
+      <nav className="mt-8 flex flex-col gap-1.5 overflow-y-auto">
         {menuItems.map((item) => {
           const Icon = item.icon;
+          const isActive = pathname === item.href;
 
           return (
-            <button
+            <Link
               key={item.label}
-              className="
+              href={item.href}
+              className={`
                 flex
                 items-center
                 gap-4
                 rounded-2xl
                 px-4
-                py-4
+                py-3
                 transition-all
                 duration-300
-                hover:bg-pink-100
-                hover:scale-[1.02]
-              "
+                text-sm
+                ${
+                  isActive
+                    ? "bg-pink-500 text-white shadow-lg shadow-pink-200"
+                    : "hover:bg-pink-100 dark:hover:bg-pink-900/30 text-gray-700 dark:text-gray-200 hover:scale-[1.02]"
+                }
+              `}
             >
-              <Icon size={22} />
-
-              <span className="font-medium">
-                {item.label}
-              </span>
-            </button>
+              <Icon size={18} />
+              <span className="font-medium">{item.label}</span>
+            </Link>
           );
         })}
       </nav>

@@ -24,7 +24,7 @@ class ArticleRepository(BaseRepository[Article]):
         query = db.query(self.model)
         
         if source:
-            query = query.filter(self.model.source == source)
+            query = query.filter(self.model.source.ilike(f"%{source}%"))
             
         if technology_id:
             query = query.filter(self.model.technologies.any(id=technology_id))

@@ -6,6 +6,7 @@ from app.models.technology import Technology
 from app.models.article import Article
 from app.models.research_paper import ResearchPaper
 from app.models.github_project import GitHubProject
+from app.api.websocket import broadcast_event_sync
 
 
 class NewsService:
@@ -31,6 +32,8 @@ class NewsService:
         )
 
     def run_collection_pipeline(self, db: Session) -> Dict[str, int]:
+        broadcast_event_sync("ingestion_started", {"message": "Starting real-time feed collection..."})
+        
         # 1. Fetch all active technologies from DB
         technologies = db.query(Technology).all()
         tech_map = {tech.name.lower(): tech for tech in technologies}
@@ -160,8 +163,10 @@ class NewsService:
                 self.github_repo.create(db, new_repo)
                 new_github_count += 1
 
-        return {
+        result_summary = {
             "new_articles": new_articles_count,
             "new_research_papers": new_papers_count,
             "new_github_projects": new_github_count
         }
+        broadcast_event_sync("ingestion_completed", result_summary)
+        return result_summary

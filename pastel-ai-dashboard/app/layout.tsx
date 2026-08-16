@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
+import { AuthProvider } from "@/components/providers/auth-context";
+import { WebSocketProvider } from "@/components/providers/websocket-provider";
+import { Toaster } from "@/components/ui/sonner";
 import {
   Inter,
   Poppins,
@@ -25,8 +28,8 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pastel AI Dashboard",
-  description: "Premium pastel pink SaaS dashboard",
+  title: "TechLens AI - Technology Intelligence Platform",
+  description: "AI-Powered Personal Technology Intelligence & News Platform",
 };
 
 export default function RootLayout({
@@ -35,8 +38,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en" suppressHydrationWarning>
-        <body
+    <html lang="en" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
         className={`
           ${inter.variable}
           ${poppins.variable}
@@ -44,11 +48,16 @@ export default function RootLayout({
           antialiased
         `}
       >
-       <ThemeProvider>
-  <QueryProvider>
-    {children}
-  </QueryProvider>
-</ThemeProvider>
+        <ThemeProvider>
+          <QueryProvider>
+            <AuthProvider>
+              <WebSocketProvider>
+                {children}
+                <Toaster />
+              </WebSocketProvider>
+            </AuthProvider>
+          </QueryProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
